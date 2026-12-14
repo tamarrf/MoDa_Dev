@@ -27,10 +27,12 @@ Update your `.env` file with the generated values before running the build.
 Before running Docker, you need to build the frontend. This step generates the files in `src/craft-plugin/fablevision/netlogo/src/web-application/` which are mounted as a volume into the CraftCMS container and served as templates.
 
 	cd src/web-application
-	pnpm install  # on first time only
-	pnpm build
+	npm ci         # on first time only, or after package-lock.json changes
+	npm run build
 
-Note: This folder is not tracked by git as it contains generated files. You must run `pnpm build` whenever you make changes to the frontend source in `src/web-application/`.
+Note: This folder is not tracked by git as it contains generated files. You must run `npm run build` whenever you make changes to the frontend source in `src/web-application/`.
+
+Dependencies are managed with npm and pinned in `package-lock.json`. Use `npm ci` (not `npm install`) so everyone installs the exact locked versions.
 
 
 ### Build
