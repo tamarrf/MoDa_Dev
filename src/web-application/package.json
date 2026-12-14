@@ -5,7 +5,7 @@
     "scripts": {
         "serve": "vue-cli-service serve",
         "updateImages": "cd ../craft-plugin/fablevision/netlogo/src/web-application && cp -R ./img/* ../assetbundles/simulation/img/",
-        "build": "INLINE_RUNTIME_CHUNK=false vue-cli-service build --dest ../craft-plugin/fablevision/netlogo/src/web-application && cp src/twigs/* ../craft-plugin/fablevision/netlogo/src/web-application && pnpm updateImages && js-beautify -r ../craft-plugin/fablevision/netlogo/src/web-application/gogoBoardComponent~gogoChart.bundle.js",
+        "build": "INLINE_RUNTIME_CHUNK=false vue-cli-service build --dest ../craft-plugin/fablevision/netlogo/src/web-application && cp src/twigs/* ../craft-plugin/fablevision/netlogo/src/web-application && npm run updateImages && js-beautify -r ../craft-plugin/fablevision/netlogo/src/web-application/gogoBoardComponent~gogoChart.bundle.js",
         "postbuild": "node syncTwig.js",
         "lint": "vue-cli-service lint"
     },
