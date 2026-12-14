@@ -112,16 +112,6 @@ export default {
                         borderWidth: 1
                     },
                     {
-                        label: 'CO',
-                        borderColor: '#808080',
-                        backgroundColor: '#808080',
-                        pointBorderColor: ['#808080'],
-                        pointBackgroundColor: ['#808080'],
-                        pointStyle: 'circle',
-                        data: [],
-                        borderWidth: 1
-                    },
-                    {
                         label: 'light-intensity (*100)',
                         borderColor: '#ED4811',
                         backgroundColor: '#ED4811',

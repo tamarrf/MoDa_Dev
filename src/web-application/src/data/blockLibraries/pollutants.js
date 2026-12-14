@@ -78,10 +78,6 @@ pollutants = {
             },
             {
               "kind": "block",
-              "type": "set_mass"
-            },
-            {
-              "kind": "block",
               "type": "set_color"
             },
             {
@@ -99,10 +95,6 @@ pollutants = {
             {
               "kind": "block",
               "type": "set_size"
-            },
-            {
-              "kind": "block",
-              "type": "set_tick_delta"
             }
           ]
         },
@@ -143,6 +135,10 @@ pollutants = {
             {
                 "kind": "block",
                 "type": "turn_into"
+            },
+            {
+                "kind": "block",
+                "type": "break_produce"
             }
           ]
         },
@@ -175,10 +171,6 @@ pollutants = {
                 {
                     "kind": "block",
                     "type": "get_variable"
-                },
-                {
-                    "kind": "block",
-                    "type": "set_variable"
                 }
             ]
         }
@@ -206,8 +198,7 @@ Blockly.Blocks['create_particles'] = {
                         ["air", "AIR"],
                         ["PM", "PM"],
                         ["NOx", "NOx"],
-                        ["ozone", "ozone"],
-                        ["CO", "CO"]
+                        ["ozone", "ozone"]
                     ]
                 },
                 {
@@ -241,18 +232,11 @@ Blockly.Blocks['create_particles'] = {
                   }
                 },
                 {
-                  blockType: 'set_mass',
-                  fields: {
-                    'MASS': 'MEDIUM',
-                  }
-                },
-                {
                   blockType: 'set_color',
                   fields: {
                     'COLOR': this.getFieldValue('TYPE') === 'PM' ? 'gray' :
                              this.getFieldValue('TYPE') === 'NOx' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'CO' ? 'gray' : 'cyan',
+                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' : 'cyan',
                   }
                 },
                 {
@@ -265,21 +249,6 @@ Blockly.Blocks['create_particles'] = {
                     blockType: 'set_size',
                     fields: {
                         'SIZE': 1,
-                    }
-                },
-                {
-                    blockType: 'set_variable',
-                    fields: {
-                        'VAR': 'age',
-                    },
-                    condition:
-                    {
-                        input: 'VALUE',
-                        blockType: 'math_number',
-                        field: {
-                            name: 'NUM',
-                            value: 0
-                        }
                     }
                 }
             ],
@@ -331,18 +300,11 @@ Blockly.Blocks['create_particles'] = {
                   }
                 },
                 {
-                  blockType: 'set_mass',
-                  fields: {
-                    'MASS': 'MEDIUM',
-                  }
-                },
-                {
                   blockType: 'set_color',
                   fields: {
                     'COLOR': this.getFieldValue('TYPE') === 'PM' ? 'gray' :
                              this.getFieldValue('TYPE') === 'NOx' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'CO' ? 'gray' : 'cyan',
+                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' : 'cyan',
                   }
                 },
                 {
@@ -355,21 +317,6 @@ Blockly.Blocks['create_particles'] = {
                     blockType: 'set_size',
                     fields: {
                         'SIZE': 1,
-                    }
-                },
-                {
-                    blockType: 'set_variable',
-                    fields: {
-                        'VAR': 'age',
-                    },
-                    condition:
-                    {
-                        input: 'VALUE',
-                        blockType: 'math_number',
-                        field: {
-                            name: 'NUM',
-                            value: 0
-                        }
                     }
                 }
             ]
@@ -390,8 +337,7 @@ Blockly.Blocks['turn_into'] = {
                         ["air", "AIR"],
                         ["PM", "PM"],
                         ["NOx", "NOx"],
-                        ["ozone", "ozone"],
-                        ["CO", "CO"]
+                        ["ozone", "ozone"]
                     ]
                 },
                 {
@@ -417,8 +363,7 @@ Blockly.Blocks['turn_into'] = {
                   fields: {
                     'COLOR': this.getFieldValue('TYPE') === 'PM' ? 'gray' :
                              this.getFieldValue('TYPE') === 'NOx' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'CO' ? 'gray' : 'cyan',
+                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' : 'cyan',
                   }
                 },
                 {
@@ -431,21 +376,6 @@ Blockly.Blocks['turn_into'] = {
                     blockType: 'set_size',
                     fields: {
                         'SIZE': 1,
-                    }
-                },
-                {
-                    blockType: 'set_variable',
-                    fields: {
-                        'VAR': 'age',
-                    },
-                    condition:
-                    {
-                        input: 'VALUE',
-                        blockType: 'math_number',
-                        field: {
-                            name: 'NUM',
-                            value: 0
-                        }
                     }
                 }
             ],
@@ -489,8 +419,7 @@ Blockly.Blocks['turn_into'] = {
                   fields: {
                     'COLOR': this.getFieldValue('TYPE') === 'PM' ? 'gray' :
                              this.getFieldValue('TYPE') === 'NOx' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' :
-                             this.getFieldValue('TYPE') === 'CO' ? 'gray' : 'cyan',
+                             this.getFieldValue('TYPE') === 'ozone' ? 'gray' : 'cyan',
                   }
                 },
                 {
@@ -504,21 +433,110 @@ Blockly.Blocks['turn_into'] = {
                     fields: {
                         'SIZE': 1,
                     }
+                }
+            ]
+        }
+        this.data = JSON.stringify(dataObj);
+    }
+};
+
+Blockly.Blocks['break_produce'] = {
+    init: function () {
+        this.jsonInit({
+            "message0": "%1 %2 %3",
+            "args0": [
+                {
+                    'type': 'field_input',
+                    'name': 'TEXT',
+                    'text': 'break and produce',
                 },
                 {
-                    blockType: 'set_variable',
+                    "type": "field_dropdown",
+                    "name": "TYPE",
+                    "options": [
+                        ["ozone", "ozone"],
+                        ["air", "AIR"],
+                        ["PM", "PM"],
+                        ["NOx", "NOx"]
+                    ]
+                },
+                {
+                    "type": "input_dummy",
+                    "name": "EMPTY"
+                }
+            ],
+            "previousStatement": null,
+            "nextStatement": null,
+            "style": "behavior_border",
+            "mutator": "general_mutator"
+        });
+        let dataObj = {
+            'unpackBlocks':[
+                {
+                    blockType: 'break',
                     fields: {
-                        'VAR': 'age',
+                        'TYPE': 'self'
                     },
-                    condition:
-                    {
-                        input: 'VALUE',
-                        blockType: 'math_number',
-                        field: {
-                            name: 'NUM',
-                            value: 0
-                        }
-                    }
+                },
+                {
+                    blockType: 'break',
+                    fields: {
+                        'TYPE': 'AIR'
+                    },
+                },
+                {
+                    blockType: 'produce',
+                    fields: {
+                        'TYPE': 'ozone'
+                    },
+                }
+            ],
+            'contextData':{
+                'CHANGED': false
+            },
+            'contentXml':'',
+        }
+        // define unpacked blocks and default values
+        this.data = JSON.stringify(dataObj);
+        
+    },
+    // update dafault values when applicable
+    onchange: function(){
+        const dataObj = JSON.parse(this.data);
+        // update connected blocks if visible
+        if(this.getInput('EXPANDED_STATEMENT')){
+            let count = 0;
+            for (let child of this.getChildren()) {
+              if (child.getSurroundParent() === this) {
+                if (count === 0) {
+                    dataObj.contentXml = Blockly.Xml.domToText(Blockly.Xml.blockToDom(child));
+                }
+                else {
+                    dataObj.contentXml += Blockly.Xml.domToText(Blockly.Xml.blockToDom(child));
+                }
+                ++count;
+              }
+            }
+        }
+        if (!dataObj.contextData['CHANGED']) {
+            dataObj.unpackBlocks = [
+                {
+                    blockType: 'break',
+                    fields: {
+                        'TYPE': 'self'
+                    },
+                },
+                {
+                    blockType: 'break',
+                    fields: {
+                        'TYPE': 'AIR'
+                    },
+                },
+                {
+                    blockType: 'produce',
+                    fields: {
+                        'TYPE': 'ozone'
+                    },
                 }
             ]
         }
@@ -761,8 +779,7 @@ Blockly.defineBlocksWithJsonArray([
                 ["air", "AIR"],
                 ["PM", "PM"],
                 ["NOx", "NOx"],
-                ["ozone", "ozone"],
-                ["CO", "CO"]
+                ["ozone", "ozone"]
             ]
         }
     ],
@@ -790,35 +807,35 @@ Blockly.defineBlocksWithJsonArray([
     "style": "particle_border",
     "tooltip": "pick a value between 0 and 5",
 },
-    {
-        "type": "set_color",
-        "message0": "set color %1",
-        "args0": [
-            {
-                "type": "field_dropdown",
-                "name": "COLOR",
-                "options": [
-                    ["black", "black"],
-                    ["blue", "blue"],
-                    ["brown", "brown"],
-                    ["cyan", "cyan"],
-                    ["gray", "gray"],
-                    ["green", "green"],
-                    ["lime", "lime"],
-                    ["orange", "orange"],
-                    ["red", "red"],
-                    ["violet", "violet"],
-                    ["white", "white"],
-                    ["yellow", "yellow"]
-                ]
-            }
-        ],
-        "previousStatement": null,
-        "nextStatement": null,
-        "tooltip": "",
-        "helpUrl": "",
-        "style": "particle_border"
-    },
+{
+    "type": "set_color",
+    "message0": "set color %1",
+    "args0": [
+        {
+            "type": "field_dropdown",
+            "name": "COLOR",
+            "options": [
+                ["black", "black"],
+                ["blue", "blue"],
+                ["brown", "brown"],
+                ["cyan", "cyan"],
+                ["gray", "gray"],
+                ["green", "green"],
+                ["lime", "lime"],
+                ["orange", "orange"],
+                ["red", "red"],
+                ["violet", "violet"],
+                ["white", "white"],
+                ["yellow", "yellow"]
+            ]
+        }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "tooltip": "",
+    "helpUrl": "",
+    "style": "particle_border"
+},
     // {
     //     "type": "set_size",
     //     "message0": "set size %1",
@@ -963,6 +980,63 @@ Blockly.defineBlocksWithJsonArray([
     "nextStatement": null,
     "style": "behavior_border"
 },
+{
+    "type": "break",
+    "message0": "%1 %2 %3",
+    "args0": [
+        {
+            'type': 'field_input',
+            'name': 'TEXT',
+            'text': 'break down',
+        },
+        {
+            "type": "field_dropdown",
+            "name": "TYPE",
+            "options": [
+                ["self", "self"],
+                ["air", "AIR"],
+                ["PM", "PM"],
+                ["NOx", "NOx"],
+                ["ozone", "ozone"]
+            ]
+        },
+        {
+            "type": "input_dummy",
+            "name": "EMPTY"
+        }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "style": "behavior_border"
+},
+{
+    "type": "produce",
+    "message0": "%1 %2 %3",
+    "args0": [
+        {
+            'type': 'field_input',
+            'name': 'TEXT',
+            'text': 'produce',
+        },
+        {
+            "type": "field_dropdown",
+            "name": "TYPE",
+            "options": [
+                ["ozone", "ozone"],
+                ["air", "AIR"],
+                ["PM", "PM"],
+                ["NOx", "NOx"]
+            ]
+        },
+        {
+            "type": "input_dummy",
+            "name": "EMPTY"
+        }
+    ],
+    "previousStatement": null,
+    "nextStatement": null,
+    "style": "behavior_border"
+},
 // Control Blocks
 {
     "type": "ask_each_particle",
@@ -976,7 +1050,6 @@ Blockly.defineBlocksWithJsonArray([
                 ["PM", "PM"],
                 ["NOx", "NOx"],
                 ["ozone", "ozone"],
-                ["CO", "CO"],
                 ["all", "ALL"]
             ]
         },
@@ -1005,7 +1078,6 @@ Blockly.defineBlocksWithJsonArray([
                 ["PM", "PM"],
                 ["NOx", "NOx"],
                 ["ozone", "ozone"],
-                ["CO", "CO"],
                 ["wall", "WALL"]
             ]
         }
@@ -1074,7 +1146,6 @@ Blockly.defineBlocksWithJsonArray([
         'type': 'field_dropdown',
         'name': 'VAR',
         'options': [
-            ["age", "age"],
             ["light-intensity", "light-intensity" ]
         ]
         },
@@ -1445,6 +1516,18 @@ netlogoGenerator['attach'] = function () {
         ']\n[\n' +
         netlogoGenerator.INDENT + 'set speed 0\n' +
         ']\n';
+    return code;
+};
+
+netlogoGenerator['break_produce'] = unpackableNetlogoGenerator;
+
+netlogoGenerator['break'] = function () {
+    let code = '\n';
+    return code;
+};
+
+netlogoGenerator['produce'] = function () {
+    let code = '\n';
     return code;
 };
 

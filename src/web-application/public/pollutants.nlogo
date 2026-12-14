@@ -6,6 +6,7 @@ globals [
   recent-particles														;; to be used to regulate for each particles
   random-wiggle
   light-intensity
+  day-length
 ]
 
 patches-own [
@@ -50,6 +51,7 @@ to setup
     set label word "light-intensity " light-intensity
   ]
 
+  set day-length 24
   set mouse-up? true
   set collision-check 0
   set tick-delta 0.1
@@ -390,21 +392,6 @@ manual-light-intensity
 NIL
 HORIZONTAL
 
-SLIDER
-13
-135
-144
-168
-day-length
-day-length
-0
-10000
-24
-1
-1
-NIL
-HORIZONTAL
-
 SWITCH
 15
 180
@@ -477,17 +464,6 @@ MONITOR
 753
 110
 series4
-count-CO
-0
-1
-11
-
-MONITOR
-640
-65
-753
-110
-series5
 count-light-intensity
 0
 1

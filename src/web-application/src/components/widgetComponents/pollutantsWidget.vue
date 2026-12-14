@@ -46,8 +46,6 @@
                     <input v-on:input="onAutoLIUpdate" type="checkbox" id="use-auto-light-intensity" checked/>
                     <div class="checkmark"></div>
                 </label>
-                <div class="day-length-col-label">Day Length (ticks)</div>
-                <input v-on:input="onDayLengthUpdate" type="text" value ="24" style="text-align: right;" id="day-length" name="day-length" class="widget-day-length">
             </div>
             <div class="right-col">
                 <div class="timer">{{$props.ticks}} ticks</div>
@@ -72,8 +70,7 @@ export default {
             windDirection: 90,
             windSpeed: 10,
             manualLI: 50,
-            use_autoLI: true,
-            day_length: 24
+            use_autoLI: true
         }
     },
     mounted(){
@@ -108,10 +105,6 @@ export default {
         onAutoLIUpdate(){
             this.use_autoLI = $("#use-auto-light-intensity").is(":checked");
             this.$emit('sendValue', {type:'fv-checkbox', name:'use-auto-light-intensity?', value: this.use_autoLI});
-        },
-        onDayLengthUpdate(){
-            this.day_length = $("#day-length").val();
-            this.$emit('sendValue', {type:'fv-slider', name:'day-length', value: this.day_length});
         },
         tooltipText(e){
             return e.value + '°'
@@ -196,17 +189,6 @@ export default {
 
     .widget-checkbox-auto-li{
         grid-row: 1;
-        grid-column: 2;
-        align-items: left;
-    }
-
-    .day-length-col-label{
-        grid-row: 2;
-        grid-column: 1;
-    }
-
-    .widget-day-length{
-        grid-row: 2;
         grid-column: 2;
         align-items: left;
     }
