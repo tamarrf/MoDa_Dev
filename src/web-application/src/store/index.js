@@ -28,13 +28,21 @@ Blockly.Themes.Custom = Blockly.Theme.defineTheme('custom', {
 Blockly.ContextMenuRegistry.registry.unregister('blockDelete');
 Blockly.ContextMenuRegistry.registry.unregister('blockDisable');
 
+// Serve Blockly's media (zoom/trash sprites, sounds, cursors) locally instead of
+// the default https://blockly-demo.appspot.com/static/media/, which is offline.
+const imagePrefix = window["__IMAGE_URL__"] ? (window["__IMAGE_URL__"] + '/') : '';
+const blocklyMediaPath = imagePrefix
+    ? imagePrefix + 'blockly-media/'
+    : process.env.BASE_URL + 'img/blockly-media/';
+
 export default new Vuex.Store({
     state: {
-        imagePrefix: window["__IMAGE_URL__"] ? (window["__IMAGE_URL__"] + '/') : '',
+        imagePrefix: imagePrefix,
         blocklyOptions: {
             renderer: 'thrasos',
             comments: true,
             hasCss: true,
+            media: blocklyMediaPath,
             maxInstances: {
                 'set': 1,
                 'go': 1,
@@ -65,6 +73,7 @@ export default new Vuex.Store({
             readOnly: false,
             comments: true,
             hasCss: true,
+            media: blocklyMediaPath,
             maxInstances: {
                 'set': 1,
                 'go': 1,
